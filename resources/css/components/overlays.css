@@ -1,0 +1,27 @@
+.ui-modal {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    box-shadow: var(--shadow-overlay);
+}
+
+.ui-modal__header,
+.ui-modal__footer {
+    border-color: var(--border);
+}
+
+.ui-modal__title {
+    color: var(--gray-900);
+    font-size: var(--text-lg);
+    font-weight: 600;
+}
+
+.ui-modal__body {
+    color: var(--gray-700);
+}
+
+.ui-modal__footer {
+    gap: var(--space-2);
+}
+

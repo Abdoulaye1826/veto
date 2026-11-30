@@ -1,0 +1,83 @@
+.client-contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.client-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.client-contact__line {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.client-location {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--gray-700);
+}
+
+.client-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-1);
+}
+
+.client-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.client-patient {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border);
+}
+
+.client-patient:last-child {
+    border-bottom: 0;
+}
+
+.client-patient__name {
+    color: var(--gray-900);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.client-patient__meta {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+}
+
+@media (max-width: 767.98px) {
+    .client-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .client-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .client-patient {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .client-actions {
+        justify-content: flex-start;
+    }
+}

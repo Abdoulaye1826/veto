@@ -1,0 +1,117 @@
+.login-page {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: var(--space-8) var(--space-4);
+    background: var(--gray-50);
+}
+
+.login-layout {
+    display: grid;
+    width: min(100%, 920px);
+    min-height: 540px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+}
+
+.login-brand-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-8);
+    background: var(--brand-950);
+    color: var(--white);
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--white);
+    font-size: var(--text-lg);
+    font-weight: 600;
+}
+
+.login-brand__logo {
+    width: 48px;
+    height: 48px;
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    object-fit: contain;
+}
+
+.login-brand-panel__message {
+    max-width: 34ch;
+    margin: 0;
+    color: var(--sidebar-text);
+    font-size: var(--text-lg);
+    line-height: 1.5;
+}
+
+.login-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-12);
+}
+
+.login-content__title {
+    margin: 0;
+    color: var(--gray-900);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+}
+
+.login-content__subtitle {
+    margin: var(--space-2) 0 var(--space-8);
+    color: var(--text-secondary);
+}
+
+.login-form {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.login-form__options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.login-footer {
+    margin-top: var(--space-8);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    text-align: center;
+}
+
+@media (max-width: 767.98px) {
+    .login-page {
+        padding: var(--space-4);
+    }
+
+    .login-layout {
+        width: min(100%, 440px);
+        min-height: 0;
+        grid-template-columns: 1fr;
+    }
+
+    .login-brand-panel {
+        gap: var(--space-6);
+        padding: var(--space-4);
+    }
+
+    .login-brand-panel__message {
+        font-size: var(--text-md);
+    }
+
+    .login-content {
+        padding: var(--space-6);
+    }
+}

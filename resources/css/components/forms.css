@@ -1,0 +1,206 @@
+.ui-filter-bar {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) minmax(180px, 1fr) auto;
+    align-items: end;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+}
+
+.ui-filter-bar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.ui-form-field {
+    min-width: 0;
+}
+
+.ui-form-field__label {
+    display: block;
+    margin-bottom: var(--space-1);
+    color: var(--gray-700);
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+.ui-required {
+    color: var(--danger-text);
+}
+
+.ui-field {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--text);
+    font-size: var(--text-base);
+    line-height: 1.4;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ui-field::placeholder {
+    color: var(--gray-500);
+    opacity: 1;
+}
+
+.ui-field:hover {
+    border-color: var(--gray-500);
+}
+
+.ui-field:focus {
+    border-color: var(--brand-700);
+    outline: 0;
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.ui-field[aria-invalid="true"] {
+    border-color: var(--danger-text);
+}
+
+.ui-field[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px var(--danger-focus-ring);
+}
+
+textarea.ui-field {
+    min-height: 96px;
+    resize: vertical;
+}
+
+.ui-form-hint,
+.ui-form-error {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-sm);
+}
+
+.ui-form-hint {
+    color: var(--text-secondary);
+}
+
+.ui-form-error {
+    color: var(--danger-text);
+}
+
+.ui-form-section {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.75fr) minmax(0, 2fr);
+    gap: var(--space-8);
+    padding: var(--space-6) 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.ui-form-section:first-child {
+    padding-top: 0;
+}
+
+.ui-form-section:last-child {
+    border-bottom: 0;
+}
+
+.ui-form-section__title {
+    margin: 0;
+    color: var(--gray-900);
+    font-size: var(--text-base);
+    font-weight: 600;
+}
+
+.ui-form-section__description {
+    margin: var(--space-1) 0 0;
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+}
+
+.ui-form-section__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.ui-form-section__fields .ui-form-field--full {
+    grid-column: 1 / -1;
+}
+
+.ui-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+}
+
+.ui-form-check {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    color: var(--gray-700);
+}
+
+.ui-form-check input {
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    accent-color: var(--brand-700);
+}
+
+.ui-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: var(--space-4);
+    border-bottom: 1px solid var(--border);
+}
+
+.ui-tab {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary);
+    font-size: var(--text-md);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ui-tab:hover,
+.ui-tab.is-active {
+    border-bottom-color: var(--brand-700);
+    color: var(--brand-700);
+}
+
+@media (max-width: 767.98px) {
+    .ui-filter-bar {
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+    }
+
+    .ui-filter-bar__actions > * {
+        flex: 1;
+    }
+
+    .ui-form-section {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+
+    .ui-form-section__fields {
+        grid-template-columns: 1fr;
+    }
+
+    .ui-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .ui-form-actions .ui-button {
+        width: 100%;
+    }
+}

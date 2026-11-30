@@ -1,0 +1,54 @@
+# Déploiement en production
+
+## Préparation du serveur
+
+- Utiliser PHP 8.2 ou supérieur avec `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype` et `json`.
+- Installer Composer, Node.js et npm sur la machine de build.
+- Configurer MySQL et créer une base ainsi qu'un utilisateur dédiés, avec des droits limités à cette base.
+- Pointer la racine web du domaine vers le dossier `public/`, jamais vers la racine du projet.
+- Garder `.env`, `vendor/`, les fichiers de stockage et les journaux hors de l'accès web.
+
+## Première mise en service
+
+1. Déployer le code et installer les dépendances :
+
+   ```bash
+   composer install --no-dev --optimize-autoloader --no-interaction
+   npm ci
+   npm run build
+   ```
+
+2. Créer `.env` à partir de `.env.example`, puis définir les valeurs du serveur :
+   - `APP_ENV=production`
+   - `APP_DEBUG=false`
+   - `APP_URL=https://votre-domaine`
+   - `APP_KEY` générée avec `php artisan key:generate`
+   - les paramètres MySQL, SMTP et de stockage correspondant au serveur
+   - `SESSION_SECURE_COOKIE=true` lorsque le site est servi en HTTPS
+
+   Ne pas copier le `.env` local vers le serveur et ne jamais publier ses secrets.
+
+3. Avant les migrations, effectuer une sauvegarde vérifiée de la base. Puis exécuter :
+
+   ```bash
+   php artisan migrate --force
+   php artisan db:seed --force
+   php artisan app:create-superadmin
+   php artisan storage:link
+   php artisan optimize
+   ```
+
+   En production, `db:seed` ne crée que les rôles. Les comptes, médicaments d'exemple et données fictives sont exclus.
+   Ce seeder ne supprime pas les données déjà présentes : vérifier la base avant sa mise en service et retirer manuellement tout compte ou dossier de démonstration préexistant.
+
+4. Accorder au processus PHP les droits d'écriture sur `storage/` et `bootstrap/cache/`. Vérifier ensuite la connexion, la création d'une facture et d'une ordonnance, le téléchargement PDF, l'impression navigateur, le lien WhatsApp et l'envoi d'e-mail si activé.
+
+## Mises à jour
+
+- Sauvegarder la base et les fichiers uploadés avant chaque déploiement.
+- Exécuter `composer install --no-dev --optimize-autoloader` et reconstruire les assets avec `npm ci` puis `npm run build`.
+- Appliquer les migrations avec `php artisan migrate --force` après examen de leur compatibilité avec la version de MySQL et la sauvegarde.
+- Ne pas lancer les seeders de développement sur une base de production.
+- Purger les caches Laravel avec `php artisan optimize:clear` avant les changements de configuration, puis exécuter `php artisan optimize`.
+
+La migration historique `2026_02_21_000001_make_sexe_nullable_in_patients_table.php` utilise une syntaxe MySQL. Le jeu complet des migrations doit donc être testé sur une base MySQL de préproduction, et non sur SQLite.
