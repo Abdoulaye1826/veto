@@ -1,6 +1,6 @@
 # Rapport du design actuel
 
-**Projet :** LE PASTORAL-VET  
+**Projet :** Elevage Service  
 **Date du relevé :** 22 novembre 2026  
 **Périmètre :** vues Blade, styles, scripts et ressources visuelles présents dans le projet.  
 **Objet :** établir l'état de référence avant une refonte. Ce document décrit l'existant ; il ne constitue pas encore une nouvelle direction artistique.
@@ -19,7 +19,7 @@ Le design a été enrichi au fil des pages : les listes, formulaires, fiches et 
 - **Graphiques :** Chart.js chargé depuis jsDelivr dans les tableaux de bord. Le tableau de bord général charge la version 4.4.1 ; le tableau de bord d'administration charge la version 3.9.1.
 - **CSS :** règles globales dans le layout, complétées par des styles en ligne dans les vues ; aucun fichier CSS d'application distinct n'a été repéré sous `resources` ou `public`.
 - **JavaScript visuel :** Bootstrap pour les interactions usuelles, logique de navigation/alertes dans le layout et configuration des graphiques dans les vues de tableau de bord.
-- **Ressources de marque :** le JPEG source `public/images/logo-veto.jpeg`, les variantes SVG couleur/blanche dans `public/images/logo/`, et le PNG 512 px de secours pour Dompdf.
+- **Ressources de marque :** les variantes SVG couleur/blanche et PNG fournies dans `public/images/elevage-service/`, avec le PNG 512 px utilisé par Dompdf.
 
 Les dépendances de styles, d'icônes, de police et de graphiques sont référencées en externe. Leur rendu dépend donc de la disponibilité de ces CDN et de Google Fonts.
 
@@ -60,7 +60,7 @@ Le motif le plus fréquent est un **dégradé turquoise → bleu** (`#20C997` ve
 Le layout [`resources/views/layouts/app.blade.php`](resources/views/layouts/app.blade.php) fournit le cadre commun :
 
 - barre latérale verticale fixe de **260 px** sur grand écran ;
-- logo et nom **LE PASTORAL-VET** en tête ;
+- logo et nom **Elevage Service** en tête ;
 - navigation regroupée en **Gestion**, **Inventaire** et **Administration** ;
 - accès à l'utilisateur connecté, rôle et déconnexion en bas de la barre ;
 - contenu principal sur fond `#F8F9FA` ;
@@ -173,4 +173,4 @@ Cette séquence permet de refondre l'identité sans casser les parcours de gesti
 - Recherche globale : [`resources/views/recherche/index.blade.php`](resources/views/recherche/index.blade.php)
 - Facture imprimable : [`resources/views/printables/facture.blade.php`](resources/views/printables/facture.blade.php)
 - Ordonnance imprimable : [`resources/views/printables/ordonnance.blade.php`](resources/views/printables/ordonnance.blade.php)
-- Ressources visuelles : `public/images/logo/logo-veto.svg` (couleur), `public/images/logo/logo-veto-blanc.svg` (barre latérale), `public/images/logo/logo-veto-512.png` (Dompdf) et `public/images/bg.png`
+- Ressources visuelles : `public/images/elevage-service/elevage-services.svg` (couleur), `public/images/elevage-service/elevage-services-blanc.svg` (barre latérale), `public/images/elevage-service/elevage-services-512.png` (Dompdf) et `public/images/bg.png`

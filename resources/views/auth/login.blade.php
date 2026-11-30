@@ -14,10 +14,10 @@
             <div class="login-brand">
                 <img
                     class="login-brand__logo"
-                    src="{{ asset('images/logo/logo-veto.svg') }}"
+                    src="{{ asset('images/elevage-service/elevage-services.svg') }}"
                     alt=""
                 >
-                <span>LE PASTORAL-VET</span>
+                <span>Elevage Service</span>
             </div>
             <p class="login-brand-panel__message">
                 Un espace de travail pour le suivi des patients, des consultations et des traitements.

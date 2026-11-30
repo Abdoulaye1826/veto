@@ -46,6 +46,13 @@ return new class extends Migration
         if ($driver === 'mysql') {
             DB::statement('ALTER TABLE medicament_prelevements MODIFY quantite INT UNSIGNED NOT NULL');
             DB::statement('ALTER TABLE stock_travail_medicaments MODIFY quantite_disponible INT UNSIGNED NOT NULL DEFAULT 0');
+
+            $foreignKey = $this->medicamentForeignKey();
+            if ($foreignKey !== null) {
+                Schema::table('medicament_prelevements', function (Blueprint $table) use ($foreignKey) {
+                    $table->dropForeign($foreignKey['name']);
+                });
+            }
         } else {
             Schema::table('medicament_prelevements', function (Blueprint $table) {
                 $table->unsignedInteger('quantite')->change();
@@ -57,8 +64,42 @@ return new class extends Migration
         }
 
         Schema::table('medicament_prelevements', function (Blueprint $table) {
-            $table->dropIndex('idx_prelevements_medicament_statut');
-            $table->dropColumn(['type_medicament', 'statut']);
+            if (Schema::hasIndex('medicament_prelevements', 'idx_prelevements_medicament_statut')) {
+                $table->dropIndex('idx_prelevements_medicament_statut');
+            }
+
+            $columns = array_values(array_filter(
+                ['type_medicament', 'statut'],
+                fn (string $column): bool => Schema::hasColumn('medicament_prelevements', $column)
+            ));
+
+            if ($columns !== []) {
+                $table->dropColumn($columns);
+            }
         });
+
+        if ($driver === 'mysql' && $this->medicamentForeignKey() === null) {
+            Schema::table('medicament_prelevements', function (Blueprint $table) {
+                $table->foreign('medicament_id')
+                    ->references('id')
+                    ->on('medicaments')
+                    ->cascadeOnDelete();
+            });
+        }
+    }
+
+    private function medicamentForeignKey(): ?array
+    {
+        foreach (Schema::getForeignKeys('medicament_prelevements') as $foreignKey) {
+            if (
+                $foreignKey['columns'] === ['medicament_id']
+                && $foreignKey['foreign_table'] === 'medicaments'
+                && $foreignKey['foreign_columns'] === ['id']
+            ) {
+                return $foreignKey;
+            }
+        }
+
+        return null;
     }
 };

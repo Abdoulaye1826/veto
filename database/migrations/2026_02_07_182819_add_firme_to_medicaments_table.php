@@ -17,7 +17,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('medicaments', function (Blueprint $table) {
-            $table->dropForeignKeyIfExists(['firme_id']);
+            $table->dropForeign(['firme_id']);
             $table->dropColumn(['firme_id', 'prix_acquisition']);
         });
     }

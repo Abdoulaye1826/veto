@@ -24,9 +24,9 @@
             <div class="sidebar-brand">
                 <a class="sidebar-brand__link" href="{{ route('dashboard') }}">
                     <span class="sidebar-brand__logo" style="background: transparent">
-                        <img src="{{ asset('images/logo/logo-veto-blanc.svg') }}" alt="">
+                        <img src="{{ asset('images/elevage-service/elevage-services-blanc.svg') }}" alt="">
                     </span>
-                    <span class="sidebar-brand__name">LE PASTORAL-VET</span>
+                    <span class="sidebar-brand__name">Elevage Service</span>
                 </a>
                 <button
                     type="button"
@@ -128,7 +128,7 @@
             >
                 <i class="bi bi-list" aria-hidden="true"></i>
             </button>
-            <a class="mobile-header__brand" href="{{ route('dashboard') }}">LE PASTORAL-VET</a>
+            <a class="mobile-header__brand" href="{{ route('dashboard') }}">Elevage Service</a>
         </header>
     @endauth
 

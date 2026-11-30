@@ -19,5 +19,5 @@ return [
             'path' => storage_path('logs/laravel.log'),
         ],
     ],
-    'from' => ['address' => env('MAIL_FROM_ADDRESS', 'noreply@cabinet-vet.local'), 'name' => env('MAIL_FROM_NAME', 'Cabinet Vétérinaire')],
+    'from' => ['address' => env('MAIL_FROM_ADDRESS', 'elevageservices11@gmail.com'), 'name' => env('MAIL_FROM_NAME', 'Elevage Service')],
 ];

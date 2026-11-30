@@ -1,4 +1,4 @@
-# Design system — LE PASTORAL-VET
+# Design system — Elevage Service
 
 ## Direction artistique
 

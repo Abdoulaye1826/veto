@@ -28,7 +28,7 @@ Les valeurs absentes facultatives ne sont pas imprimées. Les informations essen
 
 ## Paramètres du cabinet
 
-Les administrateurs autorisés configurent les coordonnées et informations légales, logo, modes et coordonnées de paiement, devise, précision décimale, TVA, fuseau horaire, délai de paiement, conditions, visibilité du prix des ordonnances, durée de validité, signature, cachet et mentions légales. Les valeurs initiales reprennent LE PASTORAL-VET, les numéros et l’adresse e-mail existants, la devise FCFA sans décimales, l’indicatif WhatsApp `221` et la TVA désactivée avec la mention « TVA non applicable ». Les champs d’adresse et d’identification légale restent configurables.
+Les administrateurs autorisés configurent les coordonnées et informations légales, logo, modes et coordonnées de paiement, devise, précision décimale, TVA, fuseau horaire, délai de paiement, conditions, visibilité du prix des ordonnances, durée de validité, signature, cachet et mentions légales. Les valeurs initiales sont Elevage Service, le téléphone `77 914 42 90` et l’adresse `elevageservices11@gmail.com`, la devise FCFA sans décimales, l’indicatif WhatsApp `221` et la TVA désactivée avec la mention « TVA non applicable ». Les champs d’adresse et d’identification légale restent configurables.
 
 Les paramètres utiles sont enregistrés avec chaque nouveau document afin que les changements futurs du cabinet ne réécrivent pas les coordonnées ou la devise des documents existants.
 

@@ -68,7 +68,7 @@ final class DocumentPresenter
             'due_date' => $dueDate ? $this->date($dueDate, $settings) : null,
             'status' => DocumentLabels::invoiceStatus($facture->statut),
             'clinic' => $this->clinic($settings),
-            'logo' => DocumentAssets::dataUri($settings->logo_path, 'images/logo/logo-veto-512.png'),
+            'logo' => DocumentAssets::dataUri($settings->logo_path, 'images/elevage-service/elevage-services-512.png'),
             'client' => [
                 'name' => $this->requiredText($client->nom_complet),
                 'phone' => $client->telephone,
@@ -160,7 +160,7 @@ final class DocumentPresenter
             'date' => $this->date($ordonnance->date_ordonnance, $settings),
             'valid_until' => $this->date($validityDate, $settings),
             'clinic' => $this->clinic($settings),
-            'logo' => DocumentAssets::dataUri($settings->logo_path, 'images/logo/logo-veto-512.png'),
+            'logo' => DocumentAssets::dataUri($settings->logo_path, 'images/elevage-service/elevage-services-512.png'),
             'client' => [
                 'name' => $this->requiredText($client->nom_complet),
                 'phone' => $client->telephone,

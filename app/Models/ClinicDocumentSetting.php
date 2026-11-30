@@ -58,13 +58,12 @@ class ClinicDocumentSetting extends Model
         return static::query()->firstOrCreate(
             ['id' => 1],
             [
-                'clinic_name' => 'LE PASTORAL-VET',
-                'legal_name' => 'LE PASTORAL-VET',
+                'clinic_name' => 'Elevage Service',
+                'legal_name' => 'Elevage Service',
                 'specialty' => 'Cabinet de soins vétérinaires',
-                'phone_primary' => '77 465 66 29',
-                'phone_secondary' => '70 582 58 60',
-                'email' => 'bmbaye2603@gmail.com',
-                'logo_path' => 'images/logo/logo-veto-512.png',
+                'phone_primary' => '77 914 42 90',
+                'email' => 'elevageservices11@gmail.com',
+                'logo_path' => 'images/elevage-service/elevage-services-512.png',
                 'accepted_payment_modes' => [
                     'cash',
                     'mobile_money',
