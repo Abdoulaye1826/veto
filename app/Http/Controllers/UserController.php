@@ -8,6 +8,7 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
 class UserController extends Controller
@@ -40,6 +41,7 @@ class UserController extends Controller
     {
         $data = $request->validated();
         unset($data['signature'], $data['cachet']);
+        $data['password'] = Hash::make($data['password']);
 
         foreach (['signature' => 'signature_path', 'cachet' => 'cachet_path'] as $field => $pathField) {
             if ($request->hasFile($field)) {
@@ -68,6 +70,8 @@ class UserController extends Controller
         $data = $request->validated();
         if (empty($data['password'])) {
             unset($data['password']);
+        } else {
+            $data['password'] = Hash::make($data['password']);
         }
         unset($data['signature'], $data['cachet']);
 

@@ -4,6 +4,7 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
 Artisan::command('inspire', function () {
@@ -57,7 +58,7 @@ Artisan::command('app:create-superadmin', function () {
     User::create([
         'name' => $name,
         'email' => $email,
-        'password' => $password,
+        'password' => Hash::make($password),
         'role_id' => $role->id,
         'is_active' => true,
     ]);
