@@ -10,6 +10,16 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
+        Role::firstOrCreate(
+            ['slug' => Role::VETERINAIRE],
+            ['name' => 'Vétérinaire']
+        );
+
+        Role::firstOrCreate(
+            ['slug' => Role::RECEPTIONNISTE],
+            ['name' => 'Réceptionniste']
+        );
+
         $superAdminRole = Role::firstOrCreate(
             ['slug' => Role::SUPER_ADMIN],
             ['name' => 'SuperAdmin']
