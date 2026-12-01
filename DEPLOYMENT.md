@@ -33,13 +33,21 @@
    ```bash
    php artisan migrate --force
    php artisan db:seed --force
-   php artisan app:create-superadmin
    php artisan storage:link
    php artisan optimize
    ```
 
-   En production, `db:seed` ne crée que les rôles. Les comptes, médicaments d'exemple et données fictives sont exclus.
-   Ce seeder ne supprime pas les données déjà présentes : vérifier la base avant sa mise en service et retirer manuellement tout compte ou dossier de démonstration préexistant.
+   En production, `DatabaseSeeder` crée uniquement le rôle SuperAdmin et le compte `abdou@gmail.com`. Il ne crée aucune donnée de démonstration.
+
+   Pour une réinitialisation complète volontaire en production, exécuter plutôt :
+
+   ```bash
+   php artisan optimize:clear
+   php artisan migrate:fresh --seed --force
+   php artisan optimize
+   ```
+
+   `migrate:fresh` supprime toutes les données de la base. Exécuter cette commande uniquement avec une sauvegarde vérifiée et uniquement si une réinitialisation totale est voulue.
 
 4. Accorder au processus PHP les droits d'écriture sur `storage/` et `bootstrap/cache/`. Vérifier ensuite la connexion, la création d'une facture et d'une ordonnance, le téléchargement PDF, l'impression navigateur, le lien WhatsApp et l'envoi d'e-mail si activé.
 
